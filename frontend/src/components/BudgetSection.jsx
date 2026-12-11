@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config";
 
 function BudgetSection({ categories }) {
   const [budgets, setBudgets] = useState([]);
@@ -15,7 +16,7 @@ function BudgetSection({ categories }) {
   async function fetchBudgets() {
     try {
       const response = await fetch(
-        "http://localhost:5005/api/budgets",
+        `${API_BASE_URL}/api/budgets`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -37,7 +38,7 @@ function BudgetSection({ categories }) {
               : budget.categoryId;
 
           const summaryResponse = await fetch(
-            `http://localhost:5005/api/budgets/summary?categoryId=${id}&month=${budget.month}&year=${budget.year}`,
+            `${API_BASE_URL}/api/budgets/summary?categoryId=${id}&month=${budget.month}&year=${budget.year}`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,
@@ -78,7 +79,7 @@ function BudgetSection({ categories }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5005/api/budgets",
+        `${API_BASE_URL}/api/budgets`,
         {
           method: "POST",
           headers: {
