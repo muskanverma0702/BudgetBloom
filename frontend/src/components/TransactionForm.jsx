@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config";
 
 function TransactionForm({
   onAddTransaction,
@@ -72,8 +73,8 @@ function TransactionForm({
 
     try {
       const url = editingTransaction
-        ? `http://localhost:5005/api/transactions/${editingTransaction._id}`
-        : "http://localhost:5005/api/transactions";
+        ? `${API_BASE_URL}/api/transactions/${editingTransaction._id}`
+        : `${API_BASE_URL}/api/transactions`;
 
       const method = editingTransaction ? "PUT" : "POST";
 
