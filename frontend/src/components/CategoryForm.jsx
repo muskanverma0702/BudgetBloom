@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { API_BASE_URL } from "../config";
 
 function CategoryForm({ onCategoryAdded }) {
   const [name, setName] = useState("");
@@ -21,7 +22,7 @@ function CategoryForm({ onCategoryAdded }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5005/api/categories",
+        `${API_BASE_URL}/api/categories`,
         {
           method: "POST",
           headers: {
