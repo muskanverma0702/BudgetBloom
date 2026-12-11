@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "./config";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import "./App.css";
@@ -30,7 +31,7 @@ function App() {
 
       // Fetch transactions
       try {
-        const response = await fetch("http://localhost:5005/api/transactions", {
+        const response = await fetch(`${API_BASE_URL}/api/transactions`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -50,7 +51,7 @@ function App() {
       // Fetch categories
       try {
         const categoryResponse = await fetch(
-          "http://localhost:5005/api/categories",
+          `${API_BASE_URL}/api/categories`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -105,7 +106,7 @@ function App() {
   async function handleDeleteTransaction(transactionId) {
     try {
       const response = await fetch(
-        `http://localhost:5005/api/transactions/${transactionId}`,
+        `${API_BASE_URL}/api/transactions/${transactionId}`,
         {
           method: "DELETE",
           headers: {
