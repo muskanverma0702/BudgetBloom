@@ -201,6 +201,11 @@ function BudgetSection({ categories, refreshKey }) {
               <p>
                 Used: {budget.summary.percentageUsed.toFixed(1)}%
               </p>
+              {budget.summary.spent > budget.summary.budget && (
+                <p role="alert" className="budget-warning">
+                  Budget exceeded! You have spent ₹{(budget.summary.spent - budget.summary.budget).toLocaleString("en-IN")} over your limit.
+                </p>
+              )}
 
               <progress
                 value={Math.min(budget.summary.percentageUsed, 100)}
