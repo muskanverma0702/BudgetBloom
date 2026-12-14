@@ -11,6 +11,7 @@ import CategoryForm from "./components/CategoryForm";
 
 function App() {
   const [transactions, setTransactions] = useState([]);
+  const [transactionRefreshKey, setTransactionRefreshKey] = useState(0);
   const [categories, setCategories] = useState([]);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(
@@ -81,6 +82,7 @@ function App() {
       transaction,
       ...currentTransactions,
     ]);
+    setTransactionRefreshKey((key) => key + 1);
   }
 
   function handleUpdateTransaction(updatedTransaction) {
@@ -98,6 +100,7 @@ function App() {
   );
 
   setEditingTransaction(null);
+  setTransactionRefreshKey((key) => key + 1);
   } 
   if (!isLoggedIn) {
     return <Login onLogin={() => setIsLoggedIn(true)} />;
@@ -128,6 +131,7 @@ function App() {
           (transaction) => transaction._id !== transactionId,
         ),
       );
+      setTransactionRefreshKey((key) => key + 1);
     } catch (error) {
       console.error("Error deleting transaction:", error);
     }
@@ -156,7 +160,7 @@ function App() {
           categories={categories}
           editingTransaction={editingTransaction}
         />
-        <BudgetSection categories={categories} />
+        <BudgetSection categories={categories} refreshKey={transactionRefreshKey} />
       </main>
     </>
   );
