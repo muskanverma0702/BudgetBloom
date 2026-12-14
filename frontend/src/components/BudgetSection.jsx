@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL } from "../config";
 
-function BudgetSection({ categories }) {
+function BudgetSection({ categories, refreshKey }) {
   const [budgets, setBudgets] = useState([]);
   const [categoryId, setCategoryId] = useState("");
   const [amount, setAmount] = useState("");
@@ -70,7 +70,7 @@ function BudgetSection({ categories }) {
 
   useEffect(() => {
     fetchBudgets();
-  }, []);
+  }, [refreshKey]);
 
   async function handleSubmit(event) {
     event.preventDefault();
