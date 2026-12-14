@@ -1,124 +1,89 @@
 .login-section {
-  min-height: 100vh;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
-  background: linear-gradient(135deg, #f2f8f3, #f7f9f8);
+  min-height: 100vh;
+  padding: 36px 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 15%, #e1efdf 0, transparent 30%), radial-gradient(circle at 90% 85%, #e6eee0 0, transparent 28%), #f5f7f2;
 }
-
+.login-section::before, .login-section::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(65, 119, 78, .12);
+  border-radius: 50%;
+}
+.login-section::before { top: -130px; right: 8%; }
+.login-section::after { bottom: -150px; left: 7%; width: 330px; height: 330px; }
 .login-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 440px;
-  padding: 36px;
-  border: 1px solid #e1eae3;
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 16px 40px rgba(29, 74, 58, 0.09);
+  max-width: 465px;
+  padding: 42px;
+  border: 1px solid rgba(221, 232, 220, .95);
+  border-radius: 25px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 24px 70px rgba(31, 70, 43, .11);
 }
-
+.login-card::before {
+  content: "✿  BudgetBloom";
+  display: block;
+  margin-bottom: 34px;
+  color: #20543d;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+.login-card .eyebrow { margin-bottom: 11px; color: #65916c; }
 .login-card h2 {
   margin: 0;
-  color: #1d2b25;
-  font-size: 28px;
+  color: #193c2b;
+  font-family: 'Manrope', sans-serif;
+  font-size: 29px;
   line-height: 1.2;
+  letter-spacing: -.9px;
 }
-
-.login-text {
-  margin: 14px 0 26px;
-  color: #64736b;
-  line-height: 1.6;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.login-form label {
-  margin-top: 8px;
-  color: #30463a;
-  font-size: 14px;
-  font-weight: 600;
-}
-
+.login-text { margin: 13px 0 25px; color: #77837a; font-size: 14px; line-height: 1.7; }
+.login-form { display: flex; flex-direction: column; gap: 9px; }
+.login-form label { margin-top: 8px; color: #405447; font-size: 12px; font-weight: 700; }
 .login-form input {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #d6e0d9;
-  border-radius: 8px;
+  padding: 13px 14px;
+  border: 1px solid #dfe7df;
+  border-radius: 10px;
   outline: none;
+  color: #24392c;
+  background: #fbfcfa;
   font: inherit;
+  font-size: 14px;
+  transition: border .2s, box-shadow .2s;
 }
-
-.login-form input:focus {
-  border-color: #2f7a54;
-  box-shadow: 0 0 0 3px rgba(47, 122, 84, 0.12);
-}
-
+.login-form input:focus { border-color: #70a982; box-shadow: 0 0 0 3px rgba(72,139,91,.12); }
 .login-form button {
-  margin-top: 14px;
-  padding: 13px 16px;
+  margin-top: 16px;
+  padding: 14px 17px;
   border: 0;
-  border-radius: 8px;
-  background: #1d4a3a;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.login-form button:hover {
-  background: #2f7a54;
-}
-
-.login-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
-}
-
-.auth-message {
-  margin: 16px 0 0;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(100deg, #1c4a34, #34734d);
   font-size: 14px;
-  line-height: 1.5;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(32,84,61,.16);
 }
-
-.auth-message.error {
-  color: #b42318;
-}
-
-.auth-message.success {
-  color: #187245;
-}
-
-.auth-switch {
-  margin: 22px 0 0;
-  color: #64736b;
-  text-align: center;
-  font-size: 14px;
-}
-
-.auth-link {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #1d6b48;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.auth-link:hover {
-  text-decoration: underline;
-}
-
+.login-form button:hover { transform: translateY(-1px); box-shadow: 0 11px 22px rgba(32,84,61,.2); }
+.login-form button:disabled { cursor: not-allowed; opacity: .65; }
+.auth-message { margin: 15px 0 0; font-size: 13px; line-height: 1.5; }
+.auth-message.error { color: #b42318; }
+.auth-message.success { color: #187245; }
+.auth-switch { margin: 24px 0 0; color: #7a867d; text-align: center; font-size: 13px; }
+.auth-link { padding: 0; border: 0; color: #286b48; background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
+.auth-link:hover { text-decoration: underline; }
 @media (max-width: 480px) {
-  .login-card {
-    padding: 26px 20px;
-  }
-
-  .login-card h2 {
-    font-size: 24px;
-  }
+  .login-card { padding: 30px 23px; border-radius: 20px; }
+  .login-card h2 { font-size: 25px; }
 }
